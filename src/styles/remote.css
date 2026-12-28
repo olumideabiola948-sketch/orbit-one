@@ -1,0 +1,59 @@
+﻿.remote-panel {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(20, 40, 90, 0.45), rgba(5, 8, 18, 0.5));
+}
+
+.remote-panel__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.remote-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.remote-dot.is-on { background: #3f9e6b; }
+.remote-dot.is-wait { background: #c9a64a; }
+.remote-dot.is-off { background: rgba(210, 225, 255, 0.3); }
+
+.remote-panel__pair {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.remote-code {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 40px;
+  letter-spacing: 0.2em;
+}
+
+.remote-muted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.remote-error {
+  margin: 0;
+  font-size: 13px;
+  color: #ff9a9a;
+}
+
+.remote-panel__actions {
+  display: flex;
+  gap: 8px;
+}

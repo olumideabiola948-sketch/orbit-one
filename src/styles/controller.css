@@ -1,0 +1,157 @@
+﻿.rc {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 18px 16px 40px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  color: var(--text);
+}
+
+.rc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px 6px;
+}
+
+.rc-brand {
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.24em;
+}
+
+.rc-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rc-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(20, 40, 90, 0.4), rgba(5, 8, 18, 0.5));
+}
+
+.rc-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.rc-text,
+.rc-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.rc-label {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rc-now {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 18px;
+}
+
+.rc-error {
+  margin: 0;
+  font-size: 13px;
+  color: #ff9a9a;
+}
+
+.rc button {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+  text-align: center;
+}
+
+.rc button:disabled {
+  opacity: 0.45;
+}
+
+.rc-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+
+.rc-apps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.rc-pair {
+  display: flex;
+  gap: 8px;
+}
+
+.rc-pair input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.3em;
+}
+
+.rc-pair button {
+  padding: 12px 20px;
+  background: var(--blue-soft);
+}
+
+.rc-slider {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.rc-slider span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.rc-slider strong {
+  color: var(--text);
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.rc-slider input {
+  width: 100%;
+  accent-color: var(--blue);
+}
+
+.rc-shutter {
+  width: 100%;
+  background: #fff !important;
+  color: #03060d;
+  font-weight: 600;
+}
+
+.rc-disconnect {
+  color: #ff9a9a;
+}
