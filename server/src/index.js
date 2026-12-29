@@ -84,7 +84,6 @@ app.post('/api/sessions/:id/regenerate', createLimit, (req, res) => {
   res.json(sessionPayload(s));
 });
 
-// the phone gives up its key: the server forgets it, and the desktop gets a fresh code
 app.post('/api/sessions/:id/revoke', createLimit, (req, res) => {
   const s = getSession(req.params.id);
   if (!s || !s.paired || !safeEqual(req.get('x-controller-key'), s.controllerKey)) {
@@ -129,19 +128,21 @@ io.use((socket, next) => {
     (role === 'desktop' && safeEqual(key, s.desktopKey)) ||
     (role === 'controller' && s.paired && safeEqual(key, s.controllerKey));
   if (!ok) return next(new Error('unauthorised'));
-  socket.data = { role, sessionId: s.id, bucket: { count: 0, reset: Date.now() + 1000 } };
+  socket.data = { role, sessionId: s.id };
   next();
 });
 
-function allowRate(socket) {
-  const b = socket.data.bucket;
+// each budget is separate: tilt (motion) and commands (buttons) never share one
+function allowRate(socket, key, cap) {
   const now = Date.now();
+  const buckets = (socket.data.buckets ??= {});
+  const b = (buckets[key] ??= { count: 0, reset: now + 1000 });
   if (now > b.reset) {
     b.count = 0;
     b.reset = now + 1000;
   }
   b.count += 1;
-  return b.count <= 20;
+  return b.count <= cap;
 }
 
 function pickState(v) {
@@ -157,6 +158,7 @@ function pickState(v) {
     volume: int(v.volume, 0, 100),
     wifi: bool(v.wifi),
     bluetooth: bool(v.bluetooth),
+    section: int(v.section, 0, 10),
   };
 }
 
@@ -174,9 +176,11 @@ io.on('connection', (socket) => {
 
   socket.on('command', (msg, ack) => {
     if (role !== 'controller') return ack?.({ ok: false, error: 'not allowed' });
-    if (!allowRate(socket)) return ack?.({ ok: false, error: 'slow down' });
     const result = validateCommand(msg);
     if (!result.ok) return ack?.(result);
+    const isTilt = result.cmd.type === 'tilt';
+    const allowed = isTilt ? allowRate(socket, 'tilt', 16) : allowRate(socket, 'cmd', 20);
+    if (!allowed) return ack?.({ ok: false, error: 'slow down' });
     touch(s);
     io.in(`desktop:${sessionId}`).emit('command', result.cmd);
     ack?.({ ok: true });
@@ -184,7 +188,7 @@ io.on('connection', (socket) => {
 
   socket.on('state', (snapshot, ack) => {
     if (role !== 'desktop') return ack?.({ ok: false, error: 'not allowed' });
-    if (!allowRate(socket)) return ack?.({ ok: false, error: 'slow down' });
+    if (!allowRate(socket, 'state', 20)) return ack?.({ ok: false, error: 'slow down' });
     const clean = pickState(snapshot);
     if (!clean) return ack?.({ ok: false, error: 'bad state' });
     touch(s);
@@ -203,4 +207,3 @@ startCleanup();
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`ORBIT REMOTE server on :${PORT}, pairing links point to ${WEB_BASE}`);
 });
-

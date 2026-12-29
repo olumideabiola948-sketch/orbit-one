@@ -155,3 +155,22 @@
 .rc-disconnect {
   color: #ff9a9a;
 }
+
+.rc-muted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rc-pad {
+  height: 180px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  border: 1px dashed var(--line);
+  background: radial-gradient(120% 90% at 50% 40%, rgba(78, 168, 255, 0.16), rgba(5, 8, 18, 0.4));
+  color: var(--muted);
+  font-size: 13px;
+  touch-action: none;
+  user-select: none;
+}

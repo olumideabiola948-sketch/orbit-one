@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import { pointerState, dragState } from '../hooks/store';
 
 const SKIP = 'a, button, input, select, textarea, label, [data-nodrag]';

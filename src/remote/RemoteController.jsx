@@ -1,9 +1,42 @@
 ﻿import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 import { pair, remoteBase, revokeController } from './api';
+import RemoteMotion from './RemoteMotion';
 import '../styles/controller.css';
 
 const STORE_KEY = 'orbit-remote-controller';
+const SECTIONS = [
+  ['intro', 'Intro'],
+  ['design', 'Design'],
+  ['display', 'Display'],
+  ['camera', 'Camera'],
+  ['performance', 'Performance'],
+  ['xray', 'X-Ray'],
+  ['assembly', 'Assembly'],
+  ['live', 'Live'],
+  ['intelligence', 'Intelligence'],
+  ['final', 'Final'],
+];
+const XRAY_INDEX = 5;
+const ASSEMBLY_INDEX = 6;
+const VIEWS = [
+  ['auto', 'Auto'],
+  ['front', 'Front'],
+  ['rear', 'Rear'],
+  ['side', 'Side'],
+  ['internal', 'Internal'],
+  ['threeQuarter', '3/4'],
+];
+const COLOURWAYS = [
+  ['titanium', 'Titanium'],
+  ['midnight', 'Midnight'],
+  ['obsidian', 'Obsidian'],
+];
+const CAMERA_LENSES = [
+  [0, 'Main'],
+  [1, 'Telephoto'],
+  [2, 'Ultra-wide'],
+];
 const APPS = [
   ['camera', 'Camera'],
   ['gallery', 'Gallery'],
@@ -19,6 +52,8 @@ const WALLPAPERS = [
   ['midnight', 'Midnight'],
   ['ember', 'Violet'],
 ];
+
+const clamp200 = (v) => Math.max(-200, Math.min(200, v));
 
 function readStored() {
   try {
@@ -51,6 +86,7 @@ export default function RemoteController() {
   const [device, setDevice] = useState(null);
   const socketRef = useRef(null);
   const lastSent = useRef({});
+  const pad = useRef({ on: false, x: 0, y: 0, dx: 0, dy: 0 });
 
   const forget = () => {
     sessionStorage.removeItem(STORE_KEY);
@@ -96,7 +132,6 @@ export default function RemoteController() {
 
     socket.on('connect', () => setLink('live'));
     socket.on('disconnect', (reason) => {
-      // the desktop regenerated its code, so this phone's pairing is gone
       if (reason === 'io server disconnect') forget();
       else setLink('reconnecting');
     });
@@ -129,13 +164,58 @@ export default function RemoteController() {
     });
   };
 
-  // sliders: update the readout at once, send at most every 120 ms, and always send the final value
-  const slide = (type, field, v) => {
-    setDevice((d) => ({ ...(d ?? {}), [field]: v }));
+  // at most one send per 120 ms per control; the final value is always sent on release
+  const throttled = (type, value) => {
     const now = Date.now();
     if (now - (lastSent.current[type] ?? 0) < 120) return;
     lastSent.current[type] = now;
-    send(type, v);
+    send(type, value);
+  };
+
+  const slide = (type, field, v) => {
+    setDevice((d) => ({ ...(d ?? {}), [field]: v }));
+    throttled(type, v);
+  };
+
+  // the 3D phone turns from finger movement; deltas are batched and sent about 11 times a second
+  const flushPad = () => {
+    const p = pad.current;
+    const dx = clamp200(p.dx);
+    const dy = clamp200(p.dy);
+    p.dx = 0;
+    p.dy = 0;
+    if (dx || dy) send('spin', { dx, dy });
+  };
+
+  useEffect(() => {
+    const id = setInterval(flushPad, 90);
+    return () => clearInterval(id);
+  }, []);
+
+  const padDown = (e) => {
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    Object.assign(pad.current, { on: true, x: e.clientX, y: e.clientY });
+  };
+  const padMove = (e) => {
+    const p = pad.current;
+    if (!p.on) return;
+    p.dx += e.clientX - p.x;
+    p.dy += e.clientY - p.y;
+    p.x = e.clientX;
+    p.y = e.clientY;
+  };
+  const padUp = () => {
+    pad.current.on = false;
+    flushPad();
+  };
+
+  // jump to a section only when the desktop is somewhere else
+  const ensure = (index, id) => {
+    if (device?.section !== index) send('scrollTo', id);
+  };
+  const sendIn = (index, id, type, value) => {
+    ensure(index, id);
+    send(type, value);
   };
 
   const disconnect = async () => {
@@ -176,52 +256,116 @@ export default function RemoteController() {
 
   const brightness = device?.brightness ?? 85;
   const volume = device?.volume ?? 50;
+  const sectionName = SECTIONS[device?.section]?.[1] ?? '—';
 
   return (
     <main className="rc">
       <Header link={link} online={online} />
       {link === 'live' && !online && (
-        <p className="rc-note">Keep the ORBIT LIVE section open on the desktop. Commands wait until it is connected.</p>
+        <p className="rc-note">Keep ORBIT open on the desktop. Commands wait until it is connected.</p>
       )}
       {error && <p className="rc-error" role="alert">{error}</p>}
 
       <section className="rc-card">
-        <p className="rc-label">Virtual phone</p>
-        <p className="rc-now">{device ? `${device.screen} · ${device.app ?? 'home'}` : 'Waiting for state'}</p>
+        <p className="rc-label">On the desktop</p>
+        <p className="rc-now">{sectionName}</p>
+        <p className="rc-muted">
+          Virtual phone: {device ? `${device.screen} · ${device.app ?? 'home'}` : 'waiting for state'}
+        </p>
+      </section>
+
+      <section className="rc-card">
+        <p className="rc-label">Scroll</p>
+        <div className="rc-row">
+          <button onClick={() => send('nudge', -1)}>Up</button>
+          <button onClick={() => send('nudge', 1)}>Down</button>
+        </div>
+        <p className="rc-label">Sections</p>
+        <div className="rc-apps">
+          {SECTIONS.map(([id, name]) => (
+            <button key={id} onClick={() => send('scrollTo', id)}>{name}</button>
+          ))}
+        </div>
+      </section>
+
+      <section className="rc-card">
+        <p className="rc-label">3D phone</p>
+        <div
+          className="rc-pad"
+          onPointerDown={padDown}
+          onPointerMove={padMove}
+          onPointerUp={padUp}
+          onPointerCancel={padUp}
+        >
+          Drag here to turn the phone
+        </div>
+        <p className="rc-label">Colour</p>
+        <div className="rc-row">
+          {COLOURWAYS.map(([id, name]) => (
+            <button key={id} onClick={() => send('colorway', id)}>{name}</button>
+          ))}
+        </div>
+        <p className="rc-label">Camera lens</p>
+        <div className="rc-row">
+          {CAMERA_LENSES.map(([id, name]) => (
+            <button key={id} onClick={() => send('lens', id)}>{name}</button>
+          ))}
+        </div>
+      </section>
+
+      <section className="rc-card">
+        <p className="rc-label">ORBIT X-Ray</p>
+        <label className="rc-slider">
+          <span>Explosion</span>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            defaultValue={0}
+            aria-label="Explosion"
+            onPointerDown={() => ensure(XRAY_INDEX, 'xray')}
+            onChange={(e) => throttled('explode', Number(e.target.value))}
+            onPointerUp={(e) => send('explode', Number(e.currentTarget.value))}
+          />
+        </label>
+        <div className="rc-apps">
+          {VIEWS.map(([id, name]) => (
+            <button key={id} onClick={() => sendIn(XRAY_INDEX, 'xray', 'xrayView', id)}>{name}</button>
+          ))}
+        </div>
+      </section>
+
+      <section className="rc-card">
+        <p className="rc-label">ORBIT Assembly</p>
+        <div className="rc-row">
+          <button onClick={() => sendIn(ASSEMBLY_INDEX, 'assembly', 'assembly', 'prev')}>Previous</button>
+          <button onClick={() => sendIn(ASSEMBLY_INDEX, 'assembly', 'assembly', 'next')}>Next</button>
+          <button onClick={() => sendIn(ASSEMBLY_INDEX, 'assembly', 'assembly', 'restart')}>Restart</button>
+        </div>
+      </section>
+
+      <section className="rc-card">
+        <p className="rc-label">Virtual phone (ORBIT LIVE)</p>
         <div className="rc-row">
           <button onClick={() => send('unlock')}>Unlock</button>
           <button onClick={() => send('lock')}>Lock</button>
           <button onClick={() => send('home')}>Home</button>
         </div>
-      </section>
-
-      <section className="rc-card">
-        <p className="rc-label">Home pages</p>
         <div className="rc-row">
           <button onClick={() => send('setPage', 0)}>Page 1</button>
           <button onClick={() => send('setPage', 1)}>Page 2</button>
         </div>
-      </section>
-
-      <section className="rc-card">
-        <p className="rc-label">Apps</p>
         <div className="rc-apps">
           {APPS.map(([id, name]) => (
             <button key={id} onClick={() => send('open', id)}>{name}</button>
           ))}
         </div>
-      </section>
-
-      <section className="rc-card">
-        <p className="rc-label">Wallpaper</p>
         <div className="rc-row">
           {WALLPAPERS.map(([id, name]) => (
             <button key={id} onClick={() => send('setWallpaper', id)}>{name}</button>
           ))}
         </div>
-      </section>
-
-      <section className="rc-card">
         <label className="rc-slider">
           <span>Brightness <strong>{brightness}%</strong></span>
           <input
@@ -248,21 +392,18 @@ export default function RemoteController() {
             onPointerUp={(e) => send('setVolume', Number(e.currentTarget.value))}
           />
         </label>
-      </section>
-
-      <section className="rc-card">
-        <p className="rc-label">Connections (simulated)</p>
         <div className="rc-row">
           <button onClick={() => send('toggleWifi')}>Wi-Fi: {device ? (device.wifi ? 'On' : 'Off') : '—'}</button>
-          <button onClick={() => send('toggleBluetooth')}>Bluetooth: {device ? (device.bluetooth ? 'On' : 'Off') : '—'}</button>
+          <button onClick={() => send('toggleBluetooth')}>BT: {device ? (device.bluetooth ? 'On' : 'Off') : '—'}</button>
         </div>
-      </section>
-
-      <section className="rc-card">
-        <p className="rc-label">Camera demo</p>
         <button className="rc-shutter" onClick={() => send('takePhoto')}>Take photo</button>
       </section>
 
+      <section className="rc-card">
+        <button onClick={() => send('reset')}>Reset the site to default</button>
+      </section>
+
+      <RemoteMotion getSocket={() => socketRef.current} />
       <button className="rc-disconnect" onClick={disconnect}>Disconnect this phone</button>
     </main>
   );

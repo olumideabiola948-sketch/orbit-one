@@ -5,6 +5,7 @@ import { detectCapabilities } from './hooks/capabilities';
 import { initSmoothScroll } from './hooks/smooth';
 import { useMouseInteraction } from './interactions/MouseInteraction';
 import { useScrollProgress } from './interactions/ScrollInteraction';
+
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import CustomCursor from './components/CustomCursor';
@@ -71,6 +72,7 @@ export default function App() {
       {!ready && <Loader onDone={() => setReady(true)} />}
       {!caps.coarse && <CustomCursor />}
       <Navbar />
+      
       {caps.webgl ? <SceneCanvas lowPower={caps.lowPower} /> : <PhoneFallback />}
       <main>
         <Hero />
@@ -87,3 +89,4 @@ export default function App() {
     </>
   );
 }
+

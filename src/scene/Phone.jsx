@@ -2,7 +2,7 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
-import { scrollState, pointerState, dragState, phoneRig, productStore } from '../hooks/store';
+import { scrollState, pointerState, dragState, phoneRig, productStore, tiltState, easeTilt } from '../hooks/store';
 import {
   PHONE, PARTS, COLORWAYS, LENSES, EXPLODE_DISTANCE, VIEWS, XRAY_SECTION, ASSEMBLY_SECTION, ASSEMBLY_ORDER, LIVE_SECTION,
 } from '../data/phoneParts';
@@ -199,8 +199,9 @@ export default function Phone({ lowPower }) {
     const t = state.clock.elapsedTime;
     const floatY = REDUCED ? 0 : Math.sin(t * 0.8) * 0.06;
     const xScale = narrow ? 0.5 : 1;
-    const tiltY = pointerState.nx * 0.22;
-    const tiltX = pointerState.ny * 0.14;
+    const tiltY = pointerState.nx * 0.22 + tiltState.yaw;
+    const tiltX = pointerState.ny * 0.14 + tiltState.pitch;
+    easeTilt(dt);
 
     g.position.x += (target.pos[0] * xScale - g.position.x) * k;
     g.position.y += (target.pos[1] + floatY - g.position.y) * k;
@@ -369,3 +370,4 @@ export default function Phone({ lowPower }) {
     </group>
   );
 }
+

@@ -20,13 +20,13 @@ export const productStore = createStore({
   lens: 0,
   sound: false,
   section: 0,
-  explosion: 0,        // 0 = assembled, 1 = fully exploded (ORBIT X-RAY)
-  selected: null,      // part id selected in X-RAY
-  hidden: [],          // part ids hidden in X-RAY
-  xray: false,         // x-ray transparency mode
-  view: null,          // camera preset key, null = scroll-driven
+  explosion: 0,
+  selected: null,
+  hidden: [],
+  xray: false,
+  view: null,
   autoRotate: false,
-  assemblyStep: 0,     // 0..ASSEMBLY_ORDER.length, how many parts are placed
+  assemblyStep: 0,
 });
 
 // Render-loop state: mutated every frame, never triggers React renders
@@ -34,3 +34,12 @@ export const scrollState = { progress: 0 };
 export const pointerState = { x: 0, y: 0, nx: 0, ny: 0 };
 export const dragState = { active: false, lastX: 0, lastY: 0, rx: 0, ry: 0 };
 export const phoneRig = { x: 0, y: 0 };
+
+// motion link: the phone sets target; current eases toward it, so the 3D phone never jumps
+export const tiltState = { target: { yaw: 0, pitch: 0 }, yaw: 0, pitch: 0, lastAt: 0, active: false };
+
+export function easeTilt(dt) {
+  const k = 1 - Math.exp(-6 * dt);
+  tiltState.yaw += (tiltState.target.yaw - tiltState.yaw) * k;
+  tiltState.pitch += (tiltState.target.pitch - tiltState.pitch) * k;
+}

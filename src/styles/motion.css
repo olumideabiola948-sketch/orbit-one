@@ -1,0 +1,51 @@
+﻿.rc-motion__enable {
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 15px;
+  background: var(--blue-soft);
+  border: 1px solid rgba(120, 190, 255, 0.6);
+}
+
+.rc-meter {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  justify-self: center;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 40%, rgba(78, 168, 255, 0.14), rgba(5, 8, 18, 0.5));
+  overflow: hidden;
+}
+
+.rc-meter::before,
+.rc-meter::after {
+  content: '';
+  position: absolute;
+  background: var(--line);
+}
+
+.rc-meter::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.rc-meter::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.rc-meter__dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #eaf3ff;
+  box-shadow: 0 0 18px rgba(78, 168, 255, 0.8);
+  transition: left 0.12s linear, top 0.12s linear;
+}
