@@ -1,10 +1,12 @@
 import Headline from '../components/Headline';
 import SpecList from '../components/SpecList';
 import CompareTable from '../components/CompareTable';
+import EcosystemList from '../components/EcosystemList';
 import { SPEC_SECTIONS, PRODUCT } from '../data/productSpec';
 import { FAQ, SUPPORT_TEXT } from '../data/productInfo';
 import '../styles/specs.css';
 import '../styles/compare.css';
+import '../styles/ecosystem.css';
 
 export default function ProductInfo() {
   return (
@@ -19,6 +21,7 @@ export default function ProductInfo() {
             <a key={s.id} href={`#spec-${s.id}`}>{s.title}</a>
           ))}
           <a href="#spec-compare">Compare</a>
+          <a href="#spec-ecosystem">Ecosystem</a>
         </nav>
 
         {SPEC_SECTIONS.map((s) => (
@@ -32,6 +35,12 @@ export default function ProductInfo() {
           <h3>Compare configurations</h3>
           <p className="lab__text">Two ORBIT ONE configurations under consideration. Neither is confirmed, and no other device is compared.</p>
           <CompareTable />
+        </div>
+
+        <div id="spec-ecosystem" className="specs-group" data-reveal>
+          <h3>The ORBIT ecosystem</h3>
+          <p className="lab__text">Concepts only. Apart from ORBIT ONE, nothing here is announced, specified or available.</p>
+          <EcosystemList />
         </div>
 
         <h3 className="specs-faq-title" data-reveal>Questions</h3>
