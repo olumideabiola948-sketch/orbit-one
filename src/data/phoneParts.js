@@ -9,6 +9,8 @@ export const COLORWAYS = {
   titanium: { frame: '#c9ccd3', back: '#11151f' },
   midnight: { frame: '#3a4a6b', back: '#070b16' },
   obsidian: { frame: '#1b1d22', back: '#050507' },
+  arctic: { frame: '#8fc4e8', back: '#0d1a2b' },
+  graphite: { frame: '#4a4e57', back: '#0c0d10' },
 };
 
 export const LENSES = [
@@ -110,3 +112,4 @@ export const SHOWCASE_SECTION = 5; // freestyle showcase, page index
 
 
 export const DESIGN_SECTION = 1; // ORBIT Design, page index
+
