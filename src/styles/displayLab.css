@@ -1,0 +1,31 @@
+.lab-scene__wrap {
+  position: absolute;
+  inset: 0;
+  transition: filter 0.4s;
+}
+
+.lab__dim {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.lab__track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lab__dot {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: #eaf3ff;
+  box-shadow: 0 0 14px rgba(78, 168, 255, 0.8);
+}

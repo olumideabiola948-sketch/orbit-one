@@ -1,10 +1,15 @@
-﻿import Headline from '../components/Headline';
+import { useCallback, useState } from 'react';
+import Headline from '../components/Headline';
 import SpecList from '../components/SpecList';
+import DisplayLab from '../labs/DisplayLab';
 import { SPEC_SECTIONS, PRODUCT } from '../data/productSpec';
 
 const rowsOf = (id) => SPEC_SECTIONS.find((s) => s.id === id).rows;
 
 export default function Display() {
+  const [labOpen, setLabOpen] = useState(false);
+  const closeLab = useCallback(() => setLabOpen(false), []);
+
   return (
     <section id="display" className="panel panel--right">
       <div className="stack">
@@ -16,8 +21,15 @@ export default function Display() {
         <div data-reveal>
           <SpecList rows={rowsOf('display')} />
         </div>
+        <div data-reveal>
+          <button className="xray-chip" onClick={() => setLabOpen(true)} data-cursor>
+            Open Display Lab
+          </button>
+          <p className="xray-note">The lab shows illustrations in this browser. It does not measure the phone.</p>
+        </div>
         <p className="xray-note">{PRODUCT.stage}</p>
       </div>
+      <DisplayLab open={labOpen} onClose={closeLab} />
     </section>
   );
 }
