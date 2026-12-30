@@ -8,6 +8,8 @@ const FINISHES = [
   { id: 'titanium', name: 'Titanium', swatch: '#c9ccd3' },
   { id: 'midnight', name: 'Midnight', swatch: '#3a4a6b' },
   { id: 'obsidian', name: 'Obsidian', swatch: '#1b1d22' },
+  { id: 'arctic', name: 'Arctic Blue', swatch: '#8fc4e8' },
+  { id: 'graphite', name: 'Graphite', swatch: '#4a4e57' },
 ];
 
 // the six faces the 3D phone snaps to; drag anywhere to turn it freely
@@ -130,3 +132,4 @@ export default function Anatomy() {
     </section>
   );
 }
+
