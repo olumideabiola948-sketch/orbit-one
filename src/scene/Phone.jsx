@@ -2,9 +2,10 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
-import { scrollState, pointerState, dragState, phoneRig, productStore, tiltState, easeTilt } from '../hooks/store';
+import InternalParts from './InternalParts';
+import { scrollState, pointerState, dragState, phoneRig, productStore, tiltState, easeTilt, explodeState } from '../hooks/store';
 import {
-  PHONE, PARTS, COLORWAYS, LENSES, EXPLODE_DISTANCE, VIEWS, XRAY_SECTION, ASSEMBLY_SECTION, ASSEMBLY_ORDER, LIVE_SECTION, SHOWCASE_SECTION,
+  PHONE, PARTS, COLORWAYS, LENSES, EXPLODE_DISTANCE, VIEWS, XRAY_SECTION, ASSEMBLY_SECTION, ASSEMBLY_ORDER, LIVE_SECTION, SHOWCASE_SECTION, DESIGN_SECTION,
 } from '../data/phoneParts';
 
 const { W, H, D } = PHONE;
@@ -195,7 +196,9 @@ export default function Phone({ lowPower }) {
     if (spinning) spin.current += dt * 0.3;
     else spin.current *= Math.exp(-3 * dt);
 
-    const view = xrayActive && s.view ? VIEWS[s.view] : null;
+    const designActive = s.section === DESIGN_SECTION;
+    const viewKey = xrayActive ? s.view : designActive ? s.designView : null;
+    const view = viewKey ? VIEWS[viewKey] : null;
     const rotX = view ? view[0] : target.rot[0];
     const rotY = (view ? view[1] : target.rot[1]) + spin.current;
     const rotZ = view ? view[2] : target.rot[2];
@@ -223,6 +226,7 @@ export default function Phone({ lowPower }) {
     const expTarget = xrayActive || showcaseActive ? s.explosion : 0;
     explodeNow.current += (expTarget - explodeNow.current) * k;
     const explodeE = explodeNow.current * EXPLODE_DISTANCE;
+    explodeState.value = explodeNow.current;
 
     // per-part offsets: assembly places parts one at a time in ASSEMBLY_ORDER
     const placedCount = assemblyActive ? s.assemblyStep : ASSEMBLY_ORDER.length;
@@ -283,6 +287,7 @@ export default function Phone({ lowPower }) {
 
   return (
     <group ref={group}>
+      <InternalParts />
       <group ref={setPart('frame')} position={at('frame')}>
         <RoundedBox args={[W, H, D]} radius={0.16} smoothness={4}>
           <meshPhysicalMaterial
@@ -374,5 +379,11 @@ export default function Phone({ lowPower }) {
     </group>
   );
 }
+
+
+
+
+
+
 
 

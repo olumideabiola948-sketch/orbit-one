@@ -335,3 +335,4 @@ export const APP_VIEWS = {
   calendar: CalendarApp,
   files: Placeholder,
 };
+

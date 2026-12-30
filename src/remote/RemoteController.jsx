@@ -16,6 +16,7 @@ const SECTIONS = [
   ['assembly', 'Assembly'],
   ['live', 'Live'],
   ['intelligence', 'Intelligence'],
+  ['studio', 'Studio'],
   ['final', 'Final'],
 ];
 const XRAY_INDEX = 6;
@@ -43,6 +44,7 @@ const APPS = [
   ['gallery', 'Gallery'],
   ['music', 'Music'],
   ['intelligence', 'Intelligence'],
+  ['studio', 'Studio'],
   ['settings', 'Settings'],
   ['battery', 'Battery'],
   ['clock', 'Clock'],
@@ -409,5 +411,6 @@ export default function RemoteController() {
     </main>
   );
 }
+
 
 

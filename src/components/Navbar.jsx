@@ -18,6 +18,7 @@ const LINKS = [
   { id: 'assembly', label: 'Assembly', index: 7 },
   { id: 'live', label: 'Live', index: 8 },
   { id: 'intelligence', label: 'Intelligence', index: 9 },
+  { id: 'studio', label: 'Studio', index: 10 },
 ];
 
 export default function Navbar() {
@@ -83,4 +84,5 @@ export default function Navbar() {
     </header>
   );
 }
+
 

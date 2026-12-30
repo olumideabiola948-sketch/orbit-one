@@ -4,7 +4,7 @@ import { scrollState, productStore } from '../hooks/store';
 import { playTone } from '../hooks/sound';
 
 // hero, design, display, camera, performance, x-ray, assembly, intelligence, final
-export const SECTION_COUNT = 11;
+export const SECTION_COUNT = 12;
 
 // page progress 0..1 feeds the phone keyframes; section index feeds nav + audio cues
 export function useScrollProgress() {
@@ -25,6 +25,7 @@ export function useScrollProgress() {
     return () => st.kill();
   }, []);
 }
+
 
 
 

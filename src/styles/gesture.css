@@ -1,0 +1,10 @@
+
+.internal-tag {
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(5, 8, 18, 0.85);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--text);
+}

@@ -1,4 +1,4 @@
-import { ArrowDown } from 'lucide-react';
+﻿import { ArrowDown } from 'lucide-react';
 import Headline from '../components/Headline';
 import OrbitLogo from '../components/OrbitLogo';
 import { useMagnetic } from '../hooks/magnetic';
@@ -18,7 +18,7 @@ export default function Hero() {
 
       <div className="hero__bottom">
         <p className="hero__copy" data-reveal>
-          ORBIT ONE is a flagship built around light, silence and speed. Less a device, more a window.
+          ORBIT ONE is an original smartphone project in development. Specifications and design details are subject to engineering validation.
         </p>
         <button
           ref={explore}
@@ -38,3 +38,4 @@ export default function Hero() {
     </section>
   );
 }
+

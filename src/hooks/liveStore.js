@@ -44,3 +44,4 @@ export const liveActions = {
   nextTrack: () => liveStore.set({ track: (liveStore.get().track + 1) % TRACKS.length }),
   prevTrack: () => liveStore.set({ track: (liveStore.get().track + TRACKS.length - 1) % TRACKS.length }),
 };
+

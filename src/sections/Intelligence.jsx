@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Headline from '../components/Headline';
 import { playTone } from '../hooks/sound';
 
 const FEATURES = [
-  { id: 'night', name: 'Night Sense', body: 'The camera and display read the room and adjust without asking. Low light is recovered, not brightened.' },
-  { id: 'focus', name: 'Focus Flow', body: 'ORBIT ONE learns when you need quiet. Only the messages that matter reach the surface.' },
-  { id: 'lingo', name: 'Live Lingo', body: 'Speech is translated on-device, in real time, with the speaker’s voice kept intact.' },
+  { id: 'night', name: 'Night Sense', body: 'Planned feature, under development. Intended to adjust camera and display settings in low light. Behaviour will be defined after testing.' },
+  { id: 'focus', name: 'Focus Flow', body: 'Planned feature, under development. Intended to filter notifications. No behaviour is shipped yet.' },
+  { id: 'lingo', name: 'Live Lingo', body: 'Planned feature, under development. Intended for on-device speech translation. Languages and latency are not yet set.' },
 ];
 
 function NightDemo() {
@@ -98,8 +98,9 @@ export default function Intelligence() {
     <section id="intelligence" className="panel panel--right">
       <div className="stack">
         <p className="eyebrow" data-reveal>06 · Intelligence</p>
-        <Headline as="h2" text="IT ANTICIPATES, QUIETLY." />
+        <Headline as="h2" text="PLANNED INTELLIGENCE." />
 
+        <p className="xray-note">Demonstration only. These features are under development.</p>
         <div className="intel">
           <div className="intel__tabs" role="tablist" data-reveal>
             {FEATURES.map((f, i) => (

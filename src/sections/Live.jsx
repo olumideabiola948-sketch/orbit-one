@@ -10,7 +10,7 @@ export default function Live() {
       <div className="live__inner">
         <div className="stack">
           <p className="eyebrow" data-reveal>ORBIT LIVE</p>
-          <Headline as="h2" text="THE PHONE, BEFORE YOU OWN IT." />
+          <Headline as="h2" text="ORBIT LIVE SIMULATION." />
           <p className="body-lg" data-reveal>
             Experience the phone. Use the simulated ORBIT ONE beside this text the way you would a real one.
           </p>
@@ -29,3 +29,5 @@ export default function Live() {
     </section>
   );
 }
+
+

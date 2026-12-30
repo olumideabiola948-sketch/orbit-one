@@ -1,4 +1,4 @@
-import { ArrowUp } from 'lucide-react';
+﻿import { ArrowUp } from 'lucide-react';
 import Headline from '../components/Headline';
 import OrbitLogo from '../components/OrbitLogo';
 import { useMagnetic } from '../hooks/magnetic';
@@ -31,8 +31,9 @@ export default function Footer() {
 
       <footer className="site-footer">
         <OrbitLogo />
-        <p>© 2026 ORBIT. ORBIT ONE is a fictional product.</p>
+        <p>© 2026 ORBIT. ORBIT ONE is an original smartphone project currently in development. Product specifications, design details and features are subject to engineering validation and change.</p>
       </footer>
     </section>
   );
 }
+

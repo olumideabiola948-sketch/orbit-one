@@ -111,8 +111,9 @@ export default function Assembly() {
           )}
         </div>
 
-        <p className="xray-note">All specifications are fictional ORBIT ONE design concepts.</p>
+        <p className="xray-note">Targets only. Specifications are under development and subject to engineering validation.</p>
       </div>
     </section>
   );
 }
+

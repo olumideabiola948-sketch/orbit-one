@@ -46,7 +46,9 @@ export const TRACKS = [
 
 // demo mode: predefined answers only, no AI service is connected yet
 export const QA = {
-  'What is Night Sense?': "Night Sense reads the room and adjusts the camera and display without asking. Low light is recovered, not brightened.",
-  'How long does the battery last?': 'Concept figure: a full day of mixed use. Battery numbers here are fictional.',
-  'Can it translate calls?': "Live Lingo translates speech on-device, in real time, and keeps the speaker's voice intact.",
+  'What is Night Sense?': "Night Sense is a planned feature under development. Its behaviour will be defined after testing.",
+  'How long does the battery last?': 'Battery endurance has not been tested. No figure is published yet.',
+  'Can it translate calls?': "Live Lingo is a planned feature under development. Languages and latency are not yet set.",
 };
+
+

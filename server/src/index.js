@@ -158,7 +158,7 @@ function pickState(v) {
     volume: int(v.volume, 0, 100),
     wifi: bool(v.wifi),
     bluetooth: bool(v.bluetooth),
-    section: int(v.section, 0, 10),
+    section: int(v.section, 0, 11),
   };
 }
 
@@ -207,3 +207,4 @@ startCleanup();
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`ORBIT REMOTE server on :${PORT}, pairing links point to ${WEB_BASE}`);
 });
+

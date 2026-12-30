@@ -1,0 +1,52 @@
+﻿.status-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.status-pill--decided { color: #9fe0bc; border-color: rgba(159, 224, 188, 0.5); }
+.status-pill--proposed { color: var(--blue); border-color: rgba(120, 190, 255, 0.5); }
+.status-pill--target { color: var(--text); }
+.status-pill--tbc { color: #e8c979; border-color: rgba(232, 201, 121, 0.5); }
+.status-pill--dev { color: var(--muted); border-style: dashed; }
+
+.spec-list {
+  margin: 24px 0 0;
+  display: grid;
+}
+
+.spec-list__row {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.spec-list dt {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spec-list dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 820px) {
+  .spec-list__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

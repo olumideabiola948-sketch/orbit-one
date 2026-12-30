@@ -3,6 +3,7 @@ import { useStore } from '../hooks/useStore';
 import { productStore } from '../hooks/store';
 import { playTone } from '../hooks/sound';
 import { PARTS } from '../data/phoneParts';
+import InternalsExplorer from '../components/InternalsExplorer';
 import '../styles/xray.css';
 
 const VIEW_CHIPS = [
@@ -144,6 +145,7 @@ export default function XRay() {
           })}
         </ul>
 
+        <InternalsExplorer />
         <div className="xray-info" aria-live="polite">
           {part ? (
             <>
@@ -171,7 +173,7 @@ export default function XRay() {
                   <dd>{part.function}</dd>
                 </div>
                 <div>
-                  <dt>Concept spec</dt>
+                  <dt>Target</dt>
                   <dd>{part.spec}</dd>
                 </div>
               </dl>
@@ -181,8 +183,11 @@ export default function XRay() {
           )}
         </div>
 
-        <p className="xray-note">All specifications are fictional ORBIT ONE design concepts.</p>
+        <p className="xray-note">Targets only. Specifications are under development and subject to engineering validation.</p>
       </div>
     </section>
   );
 }
+
+
+

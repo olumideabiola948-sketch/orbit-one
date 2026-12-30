@@ -26,6 +26,7 @@ export const productStore = createStore({
   xray: false,
   view: null,
   autoRotate: false,
+  designView: null,
   assemblyStep: 0,
 });
 
@@ -43,3 +44,7 @@ export function easeTilt(dt) {
   tiltState.yaw += (tiltState.target.yaw - tiltState.yaw) * k;
   tiltState.pitch += (tiltState.target.pitch - tiltState.pitch) * k;
 }
+
+
+// shared explosion value, read by the internal placeholder parts
+export const explodeState = { value: 0 };

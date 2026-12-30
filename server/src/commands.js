@@ -1,6 +1,6 @@
 ﻿const APP_IDS = ['camera', 'gallery', 'music', 'intelligence', 'settings', 'display', 'wallpaper', 'battery', 'clock', 'notes', 'calendar', 'files'];
 const WALLPAPER_IDS = ['aurora', 'midnight', 'ember'];
-const SECTION_IDS = ['intro', 'design', 'display', 'camera', 'performance', 'showcase', 'xray', 'assembly', 'live', 'intelligence', 'final'];
+const SECTION_IDS = ['intro', 'design', 'display', 'camera', 'performance', 'showcase', 'xray', 'assembly', 'live', 'intelligence', 'studio', 'final'];
 const VIEW_IDS = ['auto', 'front', 'rear', 'side', 'internal', 'threeQuarter'];
 const COLOURWAY_IDS = ['titanium', 'midnight', 'obsidian'];
 
@@ -48,4 +48,5 @@ export function validateCommand(msg) {
   if (!check(msg.value)) return { ok: false, error: 'invalid value' };
   return { ok: true, cmd: { type: msg.type, value: msg.value } };
 }
+
 
