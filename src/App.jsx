@@ -16,6 +16,7 @@ import Anatomy from './sections/Anatomy';
 import Display from './sections/Display';
 import CameraSection from './sections/CameraSection';
 import Performance from './sections/Performance';
+import Showcase from './sections/Showcase';
 import XRay from './sections/XRay';
 import Assembly from './sections/Assembly';
 import Live from './sections/Live';
@@ -80,6 +81,7 @@ export default function App() {
         <Display />
         <CameraSection />
         <Performance />
+        <Showcase />
         <XRay />
         <Assembly />
         <Live />
@@ -89,4 +91,5 @@ export default function App() {
     </>
   );
 }
+
 

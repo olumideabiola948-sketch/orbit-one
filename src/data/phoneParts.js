@@ -2,8 +2,8 @@
 // all specifications are fictional ORBIT ONE design concepts.
 export const PHONE = { W: 1.5, H: 3.05, D: 0.2 };
 export const EXPLODE_DISTANCE = 1.4;
-export const XRAY_SECTION = 5;     // ORBIT X-RAY, page index
-export const ASSEMBLY_SECTION = 6; // ORBIT ASSEMBLY, page index
+export const XRAY_SECTION = 6;     // ORBIT X-RAY, page index
+export const ASSEMBLY_SECTION = 7; // ORBIT ASSEMBLY, page index
 
 export const COLORWAYS = {
   titanium: { frame: '#c9ccd3', back: '#11151f' },
@@ -98,4 +98,7 @@ export const PARTS = [
 export const ASSEMBLY_ORDER = [
   'frame', 'cameraModule', 'screen', 'sideRight', 'sideLeftTop', 'sideLeftBottom', 'bezel', 'backGlass',
 ];
-export const LIVE_SECTION = 7; // ORBIT LIVE, page index
+export const LIVE_SECTION = 8; // ORBIT LIVE, page index
+
+export const SHOWCASE_SECTION = 5; // freestyle showcase, page index
+

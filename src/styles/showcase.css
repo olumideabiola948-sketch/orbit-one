@@ -1,0 +1,41 @@
+﻿.showcase {
+  min-height: 100vh;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.showcase__copy {
+  max-width: 420px;
+}
+
+.showcase__badge {
+  margin: 18px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+}
+
+.showcase__controls {
+  align-self: flex-end;
+  width: min(360px, 90vw);
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(5, 8, 18, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.showcase__row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 820px) {
+  .showcase__controls {
+    width: 100%;
+    align-self: stretch;
+  }
+}

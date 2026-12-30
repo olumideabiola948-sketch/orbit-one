@@ -4,7 +4,7 @@ import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { scrollState, pointerState, dragState, phoneRig, productStore, tiltState, easeTilt } from '../hooks/store';
 import {
-  PHONE, PARTS, COLORWAYS, LENSES, EXPLODE_DISTANCE, VIEWS, XRAY_SECTION, ASSEMBLY_SECTION, ASSEMBLY_ORDER, LIVE_SECTION,
+  PHONE, PARTS, COLORWAYS, LENSES, EXPLODE_DISTANCE, VIEWS, XRAY_SECTION, ASSEMBLY_SECTION, ASSEMBLY_ORDER, LIVE_SECTION, SHOWCASE_SECTION,
 } from '../data/phoneParts';
 
 const { W, H, D } = PHONE;
@@ -22,11 +22,12 @@ const KEYFRAMES = [
   { pos: [-1.15, 0.1, 0], rot: [0.02, 0.25, 0], scale: 1.02 },     // 2 display
   { pos: [1.1, -0.25, 0], rot: [-0.3, 2.3, 0.04], scale: 1.18 },   // 3 camera
   { pos: [1.1, 0.1, 0], rot: [0.22, 3.45, 0.1], scale: 1.0 },      // 4 performance
-  { pos: [1.1, 0, 0], rot: [0.15, 0.6, 0.03], scale: 1.0 },        // 5 x-ray
-  { pos: [1.1, 0, 0], rot: [0.1, 1.9, 0.02], scale: 1.0 },         // 6 assembly
-  { pos: [1.1, 0, 0], rot: [0, 4.9, 0], scale: 1.0 },              // 7 live (phone hidden)
-  { pos: [-1.15, 0.2, 0], rot: [-0.05, 6.6, 0], scale: 0.98 },     // 8 intelligence
-  { pos: [0, 0, 0], rot: [0, 6.2832, 0], scale: 1.05 },            // 9 final
+  { pos: [0, 0, 0], rot: [0.12, 0.6, 0.02], scale: 1.2 },          // 5 showcase
+  { pos: [1.1, 0, 0], rot: [0.15, 0.6, 0.03], scale: 1.0 },        // 6 x-ray
+  { pos: [1.1, 0, 0], rot: [0.1, 1.9, 0.02], scale: 1.0 },         // 7 assembly
+  { pos: [1.1, 0, 0], rot: [0, 4.9, 0], scale: 1.0 },              // 8 live (phone hidden)
+  { pos: [-1.15, 0.2, 0], rot: [-0.05, 6.6, 0], scale: 0.98 },     // 9 intelligence
+  { pos: [0, 0, 0], rot: [0, 6.2832, 0], scale: 1.05 },            // 10 final
 ];
 
 function sample(p, out) {
@@ -174,6 +175,7 @@ export default function Phone({ lowPower }) {
 
     const s = productStore.get();
     const xrayActive = s.section === XRAY_SECTION;
+    const showcaseActive = s.section === SHOWCASE_SECTION;
     const assemblyActive = s.section === ASSEMBLY_SECTION;
     const liveActive = s.section === LIVE_SECTION;
     const narrow = size.width / size.height < 0.8;
@@ -189,7 +191,9 @@ export default function Phone({ lowPower }) {
       dragState.ry *= decay;
     }
 
-    if (xrayActive && s.autoRotate) spin.current += dt * 0.35;
+    const spinning = xrayActive ? s.autoRotate : showcaseActive && !tiltState.active;
+    if (spinning) spin.current += dt * 0.3;
+    else spin.current *= Math.exp(-3 * dt);
 
     const view = xrayActive && s.view ? VIEWS[s.view] : null;
     const rotX = view ? view[0] : target.rot[0];
@@ -216,7 +220,7 @@ export default function Phone({ lowPower }) {
     phoneRig.y = g.position.y;
 
     // explosion: X-RAY uses the slider; ASSEMBLY uses how many parts are still apart
-    const expTarget = xrayActive ? s.explosion : 0;
+    const expTarget = xrayActive || showcaseActive ? s.explosion : 0;
     explodeNow.current += (expTarget - explodeNow.current) * k;
     const explodeE = explodeNow.current * EXPLODE_DISTANCE;
 
@@ -370,4 +374,5 @@ export default function Phone({ lowPower }) {
     </group>
   );
 }
+
 

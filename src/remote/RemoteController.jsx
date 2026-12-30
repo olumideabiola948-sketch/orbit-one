@@ -11,14 +11,15 @@ const SECTIONS = [
   ['display', 'Display'],
   ['camera', 'Camera'],
   ['performance', 'Performance'],
+  ['showcase', 'Showcase'],
   ['xray', 'X-Ray'],
   ['assembly', 'Assembly'],
   ['live', 'Live'],
   ['intelligence', 'Intelligence'],
   ['final', 'Final'],
 ];
-const XRAY_INDEX = 5;
-const ASSEMBLY_INDEX = 6;
+const XRAY_INDEX = 6;
+const ASSEMBLY_INDEX = 7;
 const VIEWS = [
   ['auto', 'Auto'],
   ['front', 'Front'],
@@ -408,4 +409,5 @@ export default function RemoteController() {
     </main>
   );
 }
+
 

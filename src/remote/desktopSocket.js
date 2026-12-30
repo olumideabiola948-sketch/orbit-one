@@ -46,11 +46,18 @@ export function connectDesktop({ sessionId, desktopKey, onStatus, onReset }) {
   });
   socket.on('disconnect', () => onStatus('reconnecting'));
   socket.on('connect_error', (e) => onStatus(`error: ${e.message}`));
-  socket.on('controller:joined', () => onStatus('controller'));
+  socket.on('controller:joined', () => {
+    productStore.set({ controllerLinked: true });
+    onStatus('controller');
+  });
   socket.on('controller:left', () => onStatus('connected'));
   socket.on('state:request', report);
-  socket.on('session:paired', () => onStatus('controller'));
+  socket.on('session:paired', () => {
+    productStore.set({ controllerLinked: true });
+    onStatus('controller');
+  });
   socket.on('session:reset', (payload) => {
+    productStore.set({ controllerLinked: false });
     onStatus('reset');
     if (payload && onReset) onReset(payload);
   });
@@ -105,3 +112,4 @@ export function connectDesktop({ sessionId, desktopKey, onStatus, onReset }) {
     socket.disconnect();
   };
 }
+

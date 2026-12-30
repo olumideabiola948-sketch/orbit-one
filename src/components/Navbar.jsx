@@ -13,10 +13,11 @@ const LINKS = [
   { id: 'display', label: 'Display', index: 2 },
   { id: 'camera', label: 'Camera', index: 3 },
   { id: 'performance', label: 'Performance', index: 4 },
-  { id: 'xray', label: 'X-Ray', index: 5 },
-  { id: 'assembly', label: 'Assembly', index: 6 },
-  { id: 'live', label: 'Live', index: 7 },
-  { id: 'intelligence', label: 'Intelligence', index: 8 },
+  { id: 'showcase', label: 'Showcase', index: 5 },
+  { id: 'xray', label: 'X-Ray', index: 6 },
+  { id: 'assembly', label: 'Assembly', index: 7 },
+  { id: 'live', label: 'Live', index: 8 },
+  { id: 'intelligence', label: 'Intelligence', index: 9 },
 ];
 
 export default function Navbar() {
@@ -82,3 +83,4 @@ export default function Navbar() {
     </header>
   );
 }
+
