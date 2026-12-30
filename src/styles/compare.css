@@ -1,0 +1,38 @@
+.compare {
+  margin-top: 24px;
+  display: grid;
+  gap: 0;
+  font-size: 13px;
+  overflow-x: auto;
+}
+
+.compare__head,
+.compare__row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.3fr;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  min-width: 560px;
+}
+
+.compare__head {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.compare__row.is-diff {
+  background: rgba(78, 168, 255, 0.05);
+}
+
+.compare__label em {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+}

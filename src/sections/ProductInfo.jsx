@@ -1,8 +1,10 @@
 import Headline from '../components/Headline';
 import SpecList from '../components/SpecList';
+import CompareTable from '../components/CompareTable';
 import { SPEC_SECTIONS, PRODUCT } from '../data/productSpec';
 import { FAQ, SUPPORT_TEXT } from '../data/productInfo';
 import '../styles/specs.css';
+import '../styles/compare.css';
 
 export default function ProductInfo() {
   return (
@@ -16,6 +18,7 @@ export default function ProductInfo() {
           {SPEC_SECTIONS.map((s) => (
             <a key={s.id} href={`#spec-${s.id}`}>{s.title}</a>
           ))}
+          <a href="#spec-compare">Compare</a>
         </nav>
 
         {SPEC_SECTIONS.map((s) => (
@@ -24,6 +27,12 @@ export default function ProductInfo() {
             <SpecList rows={s.rows} />
           </div>
         ))}
+
+        <div id="spec-compare" className="specs-group" data-reveal>
+          <h3>Compare configurations</h3>
+          <p className="lab__text">Two ORBIT ONE configurations under consideration. Neither is confirmed, and no other device is compared.</p>
+          <CompareTable />
+        </div>
 
         <h3 className="specs-faq-title" data-reveal>Questions</h3>
         {FAQ.map((f) => (
